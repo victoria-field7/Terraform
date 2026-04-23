@@ -77,6 +77,15 @@ To destroy all resources:
 terraform destroy
 ```
 ---
+## Terraform Headless Execution
+
+To run Terraform in Jenkins or CI:
+
+```bash
+terraform init
+terraform apply -input=false -auto-approve
+```
+---
 
 ## What I Learned
 - How to provision infrastructure using Terraform
