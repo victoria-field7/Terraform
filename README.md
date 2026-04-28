@@ -43,52 +43,48 @@ The application stack and deployment pipeline consists of:
 
 ## How to Run
 
-### 1. Initialize Terraform
-```bash
-terraform init
-```
+### Prerequisites
+- A host machine with **Java, Jenkins, Docker, and Terraform** installed.
+- The `jenkins` user must be added to the `docker` group to allow socket interaction.
 
-### 2. Apply Configuration
-```bash
-terraform apply
-```
+### 1. Configure Jenkins Credentials
+To ensure sensitive data is not hardcoded, you must add the database passwords to Jenkins before running the pipeline:
+1. Navigate to **Manage Jenkins > Credentials > System > Global credentials**.
+2. Add two **Secret text** credentials:
+   - ID: `MONGO_ROOT_PASSWORD` (e.g., `ChangeMe123`)
+   - ID: `MONGO_EXPRESS_PASSWORD` (e.g., `AdminUI123`)
+
+### 2. Run the Pipeline
+1. Create a new **Pipeline** item in Jenkins.
+2. Under the Pipeline section, select **Pipeline script from SCM**.
+3. Select **Git** and provide the URL to this repository.
+4. Save and click **Build Now**. Jenkins will automatically checkout the code, initialize Terraform, and apply the configuration.
 
 ### 3. Access Applications
-- Flask App: http://localhost:5000
-- Mongo Express: http://localhost:8081
+Once the Jenkins pipeline succeeds, the services will be live on the host machine:
+- **Flask App:** http://localhost:5000
+- **Mongo Express:** http://localhost:8081
 
-### Credentials
-**Mongo Express:**
+**Mongo Express Credentials:**
 - Username: `admin`
-- Password: defined in `terraform.tfvars`
-
-### Outputs
-Run:
-```bash
-terraform output
-```
-To retrieve:
-- Flask URL
-- Mongo Express URL
-- MongoDB volume name
+- Password: *(The value you set for `MONGO_EXPRESS_PASSWORD` in Jenkins)*
 
 ### Cleanup
-To destroy all resources:
+To destroy all resources, you can either configure a destruction stage in Jenkins or run the following command manually on the host machine in the project directory:
 ```bash
-terraform destroy
+terraform destroy -auto-approve
 ```
 ---
 
-## What I Learned
-- How to provision infrastructure using Terraform
-- How to build and deploy custom Docker images
-- How to connect multiple containers using Docker networking
-- How to implement persistent storage with volumes
-- How to manage sensitive data using Terraform variables
-- How Terraform state tracks infrastructure and enables reproducibility
+## Hands-on Experience
+- How to transition manual infrastructure provisioning into an automated CI/CD pipeline.
+- How to write a Jenkinsfile to orchestrate build and deploy stages.
+- How to securely manage and inject sensitive data using Jenkins Credentials and Terraform environment variables (TF_VAR_).
+- How to execute Terraform in a "headless" state (-auto-approve, -input=false).
+- How to build and deploy custom Docker images, networks, and volumes automatically.
 
 ## Notes
-- Sensitive values (passwords) are stored in `terraform.tfvars` and excluded from version control
-- MongoDB is not exposed externally for security purposes
-- Containers communicate through an internal Docker network
+- Sensitive values (passwords) are no longer stored in a local terraform.tfvars file. They are managed exclusively through Jenkins credentials to keep them out of version control.
+- MongoDB is strictly connected to the internal Docker network and is not exposed externally for security purposes.
+- If the pipeline fails on the deploy stage, ensure the Jenkins host has restarted the Docker service after adding the jenkins user to the docker group.
 
