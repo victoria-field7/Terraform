@@ -1,42 +1,43 @@
-# Terraform Docker – Multi-Container Application Deployment
+# Terraform Jenkins – Automated Multi-Container Deployment
 
 ## Overview
-This project demonstrates a hands-on implementation of Infrastructure as Code (IaC) using Terraform to provision and manage a multi-container Docker-based application. The environment includes a Flask web application, a MongoDB database with persistent storage, and Mongo Express as an administrative interface.
+This project demonstrates a hands-on implementation of Infrastructure as Code (IaC) and Continuous Integration/Continuous Deployment (CI/CD) by automating a multi-container Docker application. Originally a manual Terraform deployment, this project has been upgraded to a fully automated pipeline managed by Jenkins.
 
-The task focuses on building, connecting, and managing services in a structured and reproducible way while applying best practices such as parameterization, networking, and secure configuration handling.
+The environment includes a Flask web application, a MongoDB database with persistent storage, and Mongo Express as an administrative interface. By leveraging a Jenkins pipeline, the system achieves a "headless" deployment, allowing the infrastructure to be built, deployed, and managed consistently without manual human intervention.
 
 ---
 
 ## Architecture
-The application stack consists of:
+The application stack and deployment pipeline consists of:
 
+- **GitHub** – Centralized source code repository and pipeline trigger
+- **Jenkins** – Automation server orchestrating the CI/CD pipeline (Checkout, Build, Deploy)
+- **Terraform** – Infrastructure as Code (IaC) tool for provisioning resources
 - **Flask App** – Python-based web application  
 - **MongoDB** – Database with persistent volume storage  
 - **Mongo Express** – Web-based UI for database management  
 - **Docker Network** – Internal network for container communication  
-- **Docker Volume** – Persistent storage for MongoDB  
-
-All components are provisioned and managed using Terraform.
+- **Docker Volume** – Persistent storage for MongoDB
 
 ---
 
 ## Technologies Used
-- Terraform  
+- Jenkins
+- Terraform
 - Docker  
 - Python (Flask)  
 - MongoDB  
-- Mongo Express  
+- Mongo Express
+- Git/GitHub
 
 ---
 
 ## Key Features
-- Infrastructure provisioning using Terraform  
-- Multi-container orchestration with Docker  
-- Internal networking between services  
-- Persistent storage using Docker volumes  
-- Parameterized configuration with variables  
-- Secure handling of sensitive values  
-- Automated deployment and teardown  
+- **Automated CI/CD Pipeline:** Fully orchestrated checkout, initialization, and deployment using a `Jenkinsfile`.
+- **Headless Execution:** Terraform configurations are executed automatically without pausing for user input.
+- **Secure Credential Injection:** Passwords are mathematically injected into Terraform via Jenkins Global Secret Text credentials.
+- **Infrastructure Provisioning:** Automated container orchestration using Docker and Terraform.
+- **Internal Networking & Storage:** Secure communication between services and persistent data storage.
 
 ---
 
