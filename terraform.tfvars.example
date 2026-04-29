@@ -1,0 +1,2 @@
+mongo_root_password   = "ChangeMe123"
+mongo_express_password = "AdminUI123"

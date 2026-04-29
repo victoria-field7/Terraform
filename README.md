@@ -75,6 +75,15 @@ To destroy all resources, you can either configure a destruction stage in Jenkin
 terraform destroy -auto-approve
 ```
 ---
+## Terraform Headless Execution
+
+To run Terraform in Jenkins or CI:
+
+```bash
+terraform init
+terraform apply -input=false -auto-approve
+```
+---
 
 ## Hands-on Experience
 - How to transition manual infrastructure provisioning into an automated CI/CD pipeline.
