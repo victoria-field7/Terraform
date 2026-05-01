@@ -51,8 +51,8 @@ The application stack and deployment pipeline consists of:
 To ensure sensitive data is not hardcoded, you must add the database passwords to Jenkins before running the pipeline:
 1. Navigate to **Manage Jenkins > Credentials > System > Global credentials**.
 2. Add two **Secret text** credentials:
-   - ID: `MONGO_ROOT_PASSWORD` (e.g., `ChangeMe123`)
-   - ID: `MONGO_EXPRESS_PASSWORD` (e.g., `AdminUI123`)
+   - ID: `mongo_root_password` (`ChangeMe123`)
+   - ID: `mongo_express_password` (`AdminUI123`)
 
 ### 2. Run the Pipeline
 1. Create a new **Pipeline** item in Jenkins.
@@ -67,7 +67,7 @@ Once the Jenkins pipeline succeeds, the services will be live on the host machin
 
 **Mongo Express Credentials:**
 - Username: `admin`
-- Password: *(The value you set for `MONGO_EXPRESS_PASSWORD` in Jenkins)*
+- Password: `AdmninUI123`
 
 ### Cleanup
 To destroy all resources, you can either configure a destruction stage in Jenkins or run the following command manually on the host machine in the project directory:
